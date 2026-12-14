@@ -1,89 +1,54 @@
-# QA Engineering Portfolio
+# Farmers Market Testing
 
-Welcome to my QA Engineering Portfolio! This repository showcases my practical experience and learning in Software Quality Assurance through manual testing, API testing, test management, and test automation.
+API and UI test automation portfolio for the Farmers Market web application, a platform where farmers list agricultural products and buyers browse, add to cart and place orders.
 
-I created this portfolio using the **Farmers Market web application** as my testing project.
+## Contents
 
-## Project Under Test
+| Folder | Focus | Tools |
+|---|---|---|
+| [01-api-testing](01-api-testing/README.md) | REST API testing and database validation | Postman, Supabase PostgreSQL |
+| [02-automation-testing](02-automation-testing/README.md) | End-to-end UI automation of the buyer flow | Playwright, TypeScript |
 
-**Application:** Farmers Market Web Application
+## Results at a Glance
 
-A web application that allows users to browse agricultural products, add products to a shopping cart, and place orders.
+| Area | Scope | Outcome |
+|---|---|---|
+| API testing | 23 requests, 34 assertions | 30 passed, 4 failed (4 defects found) |
+| UI automation | 3 scenarios across 3 browsers | All passed on Chromium, Firefox and WebKit |
 
-## Skills & Tools
+## Key Findings
 
-- **Manual Testing:** Functional Testing, Negative Testing, Test Case Design
-- **Test Management:** Jira
-- **API Testing:** Postman, REST API Testing
-- **Automation Testing:** Playwright, TypeScript
-- **Cross-Browser Testing:** Chromium, Firefox, WebKit
-- **Version Control:** Git, GitHub
-- **Database Testing:** SQL
+- Negative price and negative quantity return `500 Internal Server Error` instead of a validation error.
+- A whitespace-only product name is accepted and saved.
+- A decimal quantity (`5.5`) is accepted.
 
-## Portfolio Contents
+Full details are in the [API testing report](01-api-testing/README.md#4-defects-found).
 
-### 01 – Manual Testing
-- Test scenarios and test cases
-- Functional testing
-- Positive and negative test cases
-- Test execution evidence
+## Skills Demonstrated
 
-### 02 – Bug Reports
-- Defect identification and reporting
-- Bug descriptions and reproduction steps
-- Expected and actual results
-- Bug tracking and linking test cases using Jira
-
-### 03 – API Testing
-- REST API testing using Postman
-- GET, POST, PUT, and DELETE requests
-- Positive and negative test scenarios
-- Postman collection and execution results
-
-### 04 – Automation Testing
-- End-to-end testing using Playwright
-- TypeScript automation scripts
-- User authentication testing
-- Add-to-cart functionality
-- Buyer checkout workflow
+- REST API testing: positive, negative and boundary cases
+- Writing Postman test scripts in JavaScript
+- Database validation with SQL
+- End-to-end test automation with Playwright and TypeScript
 - Cross-browser testing
+- Defect reporting
 
-## Test Execution
+## Tech Stack
 
-To run the Playwright automation tests:
-
-```bash
-npm install
-npx playwright install
-npx playwright test
-```
-
-To view the Playwright test report:
-
-```bash
-npx playwright show-report
-```
-
-## Key Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- Understanding application requirements and user workflows.
-- Designing and executing test cases.
-- Identifying, documenting, and tracking defects.
-- Testing REST APIs using Postman.
-- Automating user workflows using Playwright and TypeScript.
-- Performing cross-browser testing.
-- Validating database records using SQL.
-- Organizing testing documentation and evidence.
+Postman, Playwright, TypeScript, Node.js, Supabase PostgreSQL, Git, GitHub, VS Code
 
 ## Repository Structure
 
 ```text
-qa-engineering-portfolio/
-│
-├── 01-manual-testing/
-├── 02-bug-reports/
-├── 03-api-testing/
-├── 04-automation-testing/
+farmers-market-testing/
+├── 01-api-testing/
+│   ├── README.md
+│   ├── farmers-market.postman_collection.json
+│   └── screenshots/
+├── 02-automation-testing/
+│   ├── README.md
+│   ├── playwright.config.ts
+│   └── tests/
+│       └── add-to-cart.spec.ts
+└── README.md
 ```
